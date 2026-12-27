@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simple IPTV — Maquetas TV (UI/UX Pro Max)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="tv-stage">
+    <main class="tv-screen">
+      <header class="tv-header">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg class="icon" style="width: 60%; height: 60%;" viewBox="0 0 24 24">
+              <rect x="2" y="4" width="20" height="14" rx="2" />
+              <path d="M8 20h8M12 18v2" />
+              <polygon class="icon-fill" points="10,8.5 16,11 10,13.5" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="page-title">Simple IPTV</h1>
+            <p class="page-subtitle">Maquetas interactivas Android TV · ARMv7 (armeabi-v7a) · Safe-area 16:9</p>
+          </div>
+        </div>
+        <div class="header-meta">
+          <div class="seed-picker" role="group" aria-label="Color dinámico Material You">
+            <span class="seed-label">Tema</span>
+            <button class="seed-dot focusable is-active" type="button" data-seed-choice="cyan" data-seed-label="Cian TV" style="background:#7ce8ff;" aria-label="Tema Cian TV" aria-pressed="true"></button>
+            <button class="seed-dot focusable" type="button" data-seed-choice="indigo" data-seed-label="Índigo" style="background:#b9c3ff;" aria-label="Tema Índigo" aria-pressed="false"></button>
+            <button class="seed-dot focusable" type="button" data-seed-choice="emerald" data-seed-label="Esmeralda" style="background:#6ee7b7;" aria-label="Tema Esmeralda" aria-pressed="false"></button>
+            <button class="seed-dot focusable" type="button" data-seed-choice="amber" data-seed-label="Ámbar" style="background:#ffca68;" aria-label="Tema Ámbar" aria-pressed="false"></button>
+          </div>
+          <span class="badge badge-norm-on">Material You</span>
+        </div>
+      </header>
+
+      <section class="index-grid" aria-label="Pantallas de la aplicación">
+        <a class="index-card focusable" data-autofocus href="resume-dialog.html">
+          <div class="index-icon-box" aria-hidden="true">
+            <svg class="icon" style="width: 26px; height: 26px;" viewBox="0 0 24 24">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+              <path d="M3 3v5h5" />
+              <polygon class="icon-fill" points="10.5,8.8 16,12 10.5,15.2" />
+            </svg>
+          </div>
+          <div>
+            <div class="index-step">Pantalla 1 · Inicio</div>
+            <h2 class="index-title">Diálogo Reanudar Transmisión</h2>
+            <p class="index-desc">Modal de alto contraste al abrir la app si existe una última transmisión guardada, con foco inicial en Continuar.</p>
+          </div>
+        </a>
+
+        <a class="index-card focusable" href="playlists.html">
+          <div class="index-icon-box" aria-hidden="true">
+            <svg class="icon" style="width: 26px; height: 26px;" viewBox="0 0 24 24">
+              <path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
+              <path d="M12 10v6M9 13h6" />
+            </svg>
+          </div>
+          <div>
+            <div class="index-step">Pantalla 2 · Listas Locales</div>
+            <h2 class="index-title">Gestión e Importación M3U / M3U8</h2>
+            <p class="index-desc">Múltiples listas guardadas localmente, selector SAF/USB y escaneo de carpeta local preparada para adb push.</p>
+          </div>
+        </a>
+
+        <a class="index-card focusable" href="channels.html">
+          <div class="index-icon-box" aria-hidden="true">
+            <svg class="icon" style="width: 26px; height: 26px;" viewBox="0 0 24 24">
+              <rect x="3" y="3" width="7" height="7" rx="1.5" />
+              <rect x="14" y="3" width="7" height="7" rx="1.5" />
+              <rect x="3" y="14" width="7" height="7" rx="1.5" />
+              <rect x="14" y="14" width="7" height="7" rx="1.5" />
+            </svg>
+          </div>
+          <div>
+            <div class="index-step">Pantalla 3 · Contenido</div>
+            <h2 class="index-title">Listado de Canales</h2>
+            <p class="index-desc">Grilla D-pad 2D con arte de canal, filtros por categoría, favoritos interactivos y búsqueda accesible.</p>
+          </div>
+        </a>
+
+        <a class="index-card focusable" href="player.html">
+          <div class="index-icon-box" aria-hidden="true">
+            <svg class="icon" style="width: 26px; height: 26px;" viewBox="0 0 24 24">
+              <polygon points="5,3 19,12 5,21" />
+            </svg>
+          </div>
+          <div>
+            <div class="index-step">Pantalla 4 · Reproducción</div>
+            <h2 class="index-title">Reproductor con OSD</h2>
+            <p class="index-desc">Video HW a pantalla completa con pausa/reanudar, toggle de Audio Normalizado ON/OFF y estado en tiempo real.</p>
+          </div>
+        </a>
+      </section>
+
+      <footer class="remote-hint">
+        <div class="hint-group">
+          <span class="hint-item"><span class="kbd">←↑↓→</span>Navegar 2D</span>
+          <span class="hint-item"><span class="kbd">Enter</span>Abrir</span>
+          <span class="hint-item"><span class="kbd">Esc</span>Volver</span>
+        </div>
+        <span>Material You (M3 Dark Tonal Palette) · Probá los colores dinámicos arriba</span>
+      </footer>
+    </main>
+  </div>
+  <script src="tv-nav.js"></script>
+</body>
+</html>

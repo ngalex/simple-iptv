@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simple IPTV — Reanudar Transmisión</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-back="index.html">
+  <div class="tv-stage">
+    <main class="tv-screen">
+      <div class="ambient-bg" aria-hidden="true"></div>
+
+      <!-- Contexto de fondo atenuado -->
+      <header class="tv-header" style="opacity: 0.22;" aria-hidden="true">
+        <div class="brand">
+          <div class="brand-mark">
+            <svg class="icon" style="width: 60%; height: 60%;" viewBox="0 0 24 24">
+              <rect x="2" y="4" width="20" height="14" rx="2" />
+              <path d="M8 20h8M12 18v2" />
+            </svg>
+          </div>
+          <div>
+            <div class="page-title">Mis Listas Locales</div>
+            <div class="page-subtitle">3 listas guardadas</div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Diálogo Modal -->
+      <div class="resume-backdrop">
+        <section class="resume-modal" role="dialog" aria-modal="true" aria-labelledby="resume-title" aria-describedby="resume-desc">
+          <span class="badge badge-norm-on">
+            <svg class="icon" style="width: 13px; height: 13px;" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 7v5l3 2" />
+            </svg>
+            Última transmisión
+          </span>
+
+          <h1 id="resume-title" class="resume-title">¿Deseas continuar viendo?</h1>
+          <p id="resume-desc" class="resume-copy">
+            Podés retomar inmediatamente la última señal reproducida o explorar tus listas locales.
+          </p>
+
+          <div class="resume-preview">
+            <div class="channel-art" style="background: linear-gradient(135deg, #0891b2, #164e63);" aria-hidden="true">N24</div>
+            <div style="min-width: 0; flex: 1;">
+              <div style="font-size: clamp(18px, 1.55vw, 24px); font-weight: 700;">Noticias 24 HD</div>
+              <div style="font-size: clamp(12px, 0.95vw, 15px); color: var(--color-text-muted); margin-top: 3px;">
+                Noticias · Lista: Canales Argentina.m3u
+              </div>
+              <div style="display: flex; gap: 8px; margin-top: 10px;">
+                <span class="badge badge-live"><span class="dot" aria-hidden="true"></span>EN VIVO</span>
+                <span class="badge badge-norm-on">NORM ON</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="resume-actions">
+            <a class="btn btn-primary focusable" data-autofocus href="player.html">
+              <svg class="icon icon-fill" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6,4 20,12 6,20" /></svg>
+              Continuar viendo
+            </a>
+            <a class="btn btn-ghost focusable" href="playlists.html">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
+              </svg>
+              Ir a listas
+            </a>
+          </div>
+        </section>
+      </div>
+
+      <footer class="remote-hint" style="z-index: 25; border-top-color: rgba(255,255,255,0.06);">
+        <div class="hint-group">
+          <span class="hint-item"><span class="kbd">←→</span>Elegir acción</span>
+          <span class="hint-item"><span class="kbd">Enter</span>Confirmar</span>
+          <span class="hint-item"><span class="kbd">Esc</span>Índice</span>
+        </div>
+        <span>Pantalla 1 de 4 · Diálogo Reanudar</span>
+      </footer>
+    </main>
+  </div>
+  <script src="tv-nav.js"></script>
+</body>
+</html>

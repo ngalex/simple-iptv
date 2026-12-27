@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simple IPTV — Reproductor</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-back="channels.html">
+  <div class="tv-stage">
+    <main id="player-screen" class="tv-screen player-screen">
+      <!-- Video simulado -->
+      <div class="video-stage" aria-hidden="true">
+        <div class="signal-viz">
+          <div class="eq-bars">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- OSD Superior -->
+      <header class="osd-top">
+        <div>
+          <h1 class="osd-title">Noticias 24 HD</h1>
+          <p class="osd-meta">Noticias · Lista: Canales Argentina.m3u</p>
+        </div>
+        <div class="osd-badges">
+          <span id="stream-state-badge" class="badge badge-live">
+            <span class="dot" aria-hidden="true"></span>
+            <span id="stream-state-text">EN VIVO</span>
+          </span>
+          <span class="badge badge-hw">HW DECODER</span>
+          <span id="audio-norm-badge" class="badge badge-norm-on">NORM ON</span>
+        </div>
+      </header>
+
+      <!-- OSD Inferior -->
+      <section class="osd-bottom" aria-label="Controles de reproducción">
+        <div class="progress-row">
+          <div class="progress-track" role="progressbar" aria-label="Progreso de transmisión en vivo" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100">
+            <div class="progress-fill"></div>
+          </div>
+          <span class="progress-label">LIVE · 1080p</span>
+        </div>
+
+        <div class="osd-controls">
+          <div class="osd-group">
+            <button id="btn-play-pause" class="btn btn-primary focusable" data-autofocus type="button" aria-pressed="false">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="6" y="4" width="4" height="16" rx="1" />
+                <rect x="14" y="4" width="4" height="16" rx="1" />
+              </svg>
+              <span id="play-pause-text">Pausar</span>
+            </button>
+
+            <button id="btn-audio-norm" class="btn btn-primary focusable" type="button" aria-pressed="true">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+              </svg>
+              <span id="audio-norm-text">Audio Normalizado: ON</span>
+            </button>
+
+            <button id="btn-player-fav" class="btn btn-ghost focusable" type="button" aria-pressed="true">
+              <svg class="icon" style="color: var(--color-paused);" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+              Favorito
+            </button>
+          </div>
+
+          <a class="btn btn-ghost focusable" href="channels.html">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <line x1="8" y1="6" x2="21" y2="6" />
+              <line x1="8" y1="12" x2="21" y2="12" />
+              <line x1="8" y1="18" x2="21" y2="18" />
+              <line x1="3" y1="6" x2="3.01" y2="6" />
+              <line x1="3" y1="12" x2="3.01" y2="12" />
+              <line x1="3" y1="18" x2="3.01" y2="18" />
+            </svg>
+            Cambiar canal
+          </a>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="tv-nav.js"></script>
+</body>
+</html>
