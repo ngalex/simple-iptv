@@ -1,7 +1,18 @@
 // Simple IPTV — Navegación D-pad 2D (Android TV) + Interacciones de maqueta
 (function () {
+  function getActiveModal() {
+    const modals = Array.from(document.querySelectorAll('[role="dialog"][aria-modal="true"]'));
+    return modals.find((m) => {
+      if (m.offsetParent === null) return false;
+      const style = window.getComputedStyle(m);
+      return style.visibility !== "hidden" && style.display !== "none";
+    }) || null;
+  }
+
   function getFocusables() {
-    return Array.from(document.querySelectorAll(".focusable")).filter((el) => {
+    const modal = getActiveModal();
+    const root = modal || document;
+    return Array.from(root.querySelectorAll(".focusable")).filter((el) => {
       if (el.offsetParent === null) return false;
       const style = window.getComputedStyle(el);
       return style.visibility !== "hidden" && style.display !== "none";
@@ -119,7 +130,17 @@
       const isInput = document.activeElement && document.activeElement.tagName === "INPUT";
       if (isInput && (e.key === "ArrowLeft" || e.key === "ArrowRight")) return;
 
-      if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)) {
+      if (e.key === "Tab") {
+        const items = getFocusables();
+        if (items.length && getActiveModal()) {
+          e.preventDefault();
+          const idx = items.indexOf(document.activeElement);
+          const next = e.shiftKey
+            ? (idx - 1 + items.length) % items.length
+            : (idx + 1) % items.length;
+          setFocused(items[next]);
+        }
+      } else if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)) {
         e.preventDefault();
         moveDirectional(document.activeElement, e.key);
       } else if (e.key === "Escape" && document.body.dataset.back) {

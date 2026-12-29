@@ -27,7 +27,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import androidx.tv.material3.Button
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import androidx.tv.material3.ButtonDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.OutlinedButton
@@ -49,122 +53,131 @@ fun ResumeDialog(
         continueFocus.requestFocus()
     }
 
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(Color(0x99000000)),
-        contentAlignment = Alignment.Center
+    Dialog(
+        onDismissRequest = onGoToPlaylists,
+        properties = DialogProperties(
+            dismissOnBackPress = true,
+            dismissOnClickOutside = false,
+            usePlatformDefaultWidth = false
+        )
     ) {
-        Column(
+        Box(
             modifier = Modifier
-                .fillMaxWidth(0.68f)
-                .clip(TvShapes.ExtraLarge)
-                .background(TvColors.SurfaceHigh)
-                .padding(36.dp)
+                .fillMaxSize()
+                .background(Color(0x99000000)),
+            contentAlignment = Alignment.Center
         ) {
-            Box(
+            Column(
                 modifier = Modifier
-                    .clip(TvShapes.Pill)
-                    .background(TvColors.PrimaryContainer)
-                    .padding(horizontal = 14.dp, vertical = 6.dp)
-            ) {
-                Text(
-                    text = "ÚLTIMA TRANSMISIÓN",
-                    color = TvColors.OnPrimaryContainer,
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.Bold
-                )
-            }
-
-            Spacer(modifier = Modifier.height(14.dp))
-
-            Text(
-                text = "¿Deseas continuar viendo?",
-                color = TvColors.OnSurface,
-                fontSize = 32.sp,
-                fontWeight = FontWeight.Bold
-            )
-
-            Spacer(modifier = Modifier.height(8.dp))
-
-            Text(
-                text = "Podés retomar la última señal reproducida o ir a tus listas locales.",
-                color = TvColors.OnSurfaceVariant,
-                fontSize = 16.sp
-            )
-
-            Spacer(modifier = Modifier.height(24.dp))
-
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(TvShapes.Large)
-                    .background(TvColors.SurfaceLow)
-                    .padding(20.dp),
-                verticalAlignment = Alignment.CenterVertically
+                    .fillMaxWidth(0.68f)
+                    .clip(TvShapes.ExtraLarge)
+                    .background(TvColors.SurfaceHigh)
+                    .padding(36.dp)
             ) {
                 Box(
                     modifier = Modifier
-                        .size(64.dp)
-                        .clip(TvShapes.Medium)
-                        .background(TvColors.PrimaryContainer),
-                    contentAlignment = Alignment.Center
+                        .clip(TvShapes.Pill)
+                        .background(TvColors.PrimaryContainer)
+                        .padding(horizontal = 14.dp, vertical = 6.dp)
                 ) {
                     Text(
-                        text = lastPlayback.channelName.take(2).uppercase(),
+                        text = "ÚLTIMA TRANSMISIÓN",
                         color = TvColors.OnPrimaryContainer,
-                        fontSize = 22.sp,
-                        fontWeight = FontWeight.ExtraBold
-                    )
-                }
-
-                Spacer(modifier = Modifier.width(18.dp))
-
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = lastPlayback.channelName,
-                        color = TvColors.OnSurface,
-                        fontSize = 22.sp,
-                        fontWeight = FontWeight.Bold,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                    Spacer(modifier = Modifier.height(4.dp))
-                    Text(
-                        text = "${lastPlayback.channelGroup} · Lista: ${lastPlayback.playlistName}",
-                        color = TvColors.OnSurfaceVariant,
-                        fontSize = 14.sp,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                }
-            }
-
-            Spacer(modifier = Modifier.height(28.dp))
-
-            Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                Button(
-                    onClick = onContinue,
-                    modifier = Modifier.focusRequester(continueFocus),
-                    colors = ButtonDefaults.colors(
-                        containerColor = TvColors.Primary,
-                        contentColor = TvColors.OnPrimary
-                    )
-                ) {
-                    Text(
-                        text = "Continuar viendo",
-                        fontSize = 18.sp,
+                        fontSize = 12.sp,
                         fontWeight = FontWeight.Bold
                     )
                 }
 
-                OutlinedButton(onClick = onGoToPlaylists) {
-                    Text(
-                        text = "Ir a listas",
-                        color = TvColors.OnSurface,
-                        fontSize = 18.sp,
-                        fontWeight = FontWeight.SemiBold
-                    )
+                Spacer(modifier = Modifier.height(14.dp))
+
+                Text(
+                    text = "¿Deseas continuar viendo?",
+                    color = TvColors.OnSurface,
+                    fontSize = 32.sp,
+                    fontWeight = FontWeight.Bold
+                )
+
+                Spacer(modifier = Modifier.height(8.dp))
+
+                Text(
+                    text = "Podés retomar la última señal reproducida o ir a tus listas locales.",
+                    color = TvColors.OnSurfaceVariant,
+                    fontSize = 16.sp
+                )
+
+                Spacer(modifier = Modifier.height(24.dp))
+
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(TvShapes.Large)
+                        .background(TvColors.SurfaceLow)
+                        .padding(20.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(64.dp)
+                            .clip(TvShapes.Medium)
+                            .background(TvColors.PrimaryContainer),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            text = lastPlayback.channelName.take(2).uppercase(),
+                            color = TvColors.OnPrimaryContainer,
+                            fontSize = 22.sp,
+                            fontWeight = FontWeight.ExtraBold
+                        )
+                    }
+
+                    Spacer(modifier = Modifier.width(18.dp))
+
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = lastPlayback.channelName,
+                            color = TvColors.OnSurface,
+                            fontSize = 22.sp,
+                            fontWeight = FontWeight.Bold,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                        Spacer(modifier = Modifier.height(4.dp))
+                        Text(
+                            text = "${lastPlayback.channelGroup} · Lista: ${lastPlayback.playlistName}",
+                            color = TvColors.OnSurfaceVariant,
+                            fontSize = 14.sp,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(28.dp))
+
+                Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                    Button(
+                        onClick = onContinue,
+                        modifier = Modifier.focusRequester(continueFocus),
+                        colors = ButtonDefaults.colors(
+                            containerColor = TvColors.Primary,
+                            contentColor = TvColors.OnPrimary
+                        )
+                    ) {
+                        Text(
+                            text = "Continuar viendo",
+                            fontSize = 18.sp,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+
+                    OutlinedButton(onClick = onGoToPlaylists) {
+                        Text(
+                            text = "Ir a listas",
+                            color = TvColors.OnSurface,
+                            fontSize = 18.sp,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                    }
                 }
             }
         }
