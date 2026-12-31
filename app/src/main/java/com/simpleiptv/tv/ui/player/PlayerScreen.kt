@@ -156,13 +156,20 @@ fun PlayerScreen(
         }
     }
 
-    // Auto-ocultar OSD tras 4 segundos
-    LaunchedEffect(osdVisible, osdInteractionTick) {
+    // Foco inicial al abrir o cerrar el OSD
+    LaunchedEffect(osdVisible) {
         if (osdVisible) {
             playPauseFocus.requestFocus()
+        } else {
+            rootFocus.requestFocus()
+        }
+    }
+
+    // Auto-ocultar OSD tras 4 segundos sin robar el foco al interactuar
+    LaunchedEffect(osdVisible, osdInteractionTick) {
+        if (osdVisible) {
             delay(4000L)
             osdVisible = false
-            rootFocus.requestFocus()
         }
     }
 
@@ -204,6 +211,8 @@ fun PlayerScreen(
                 factory = { ctx ->
                     PlayerView(ctx).apply {
                         useController = false
+                        isFocusable = false
+                        isFocusableInTouchMode = false
                         resizeMode = AspectRatioFrameLayout.RESIZE_MODE_FIT
                         layoutParams = FrameLayout.LayoutParams(
                             ViewGroup.LayoutParams.MATCH_PARENT,
