@@ -1,8 +1,10 @@
 package com.simpleiptv.tv.navigation
 
 import android.net.Uri
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -10,6 +12,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -24,6 +27,7 @@ import com.simpleiptv.tv.ui.channels.ChannelsScreen
 import com.simpleiptv.tv.ui.player.PlayerScreen
 import com.simpleiptv.tv.ui.playlists.PlaylistsScreen
 import com.simpleiptv.tv.ui.resume.ResumeDialog
+import com.simpleiptv.tv.ui.theme.TvColors
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
@@ -133,6 +137,18 @@ fun AppNavHost(
                     preferences = preferences,
                     onBack = { navController.popBackStack() }
                 )
+            }
+        }
+
+        // Pantalla de carga inicial únicamente con spinner Material mientras se resuelve el estado inicial
+        if (!checkedResume) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(TvColors.Background),
+                contentAlignment = Alignment.Center
+            ) {
+                CircularProgressIndicator(color = TvColors.Primary)
             }
         }
 
