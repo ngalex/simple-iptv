@@ -44,6 +44,7 @@ import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.FilterChip
 import androidx.tv.material3.OutlinedButton
+import androidx.tv.material3.OutlinedButtonDefaults
 import androidx.tv.material3.Text
 import coil.compose.AsyncImage
 import com.simpleiptv.tv.data.model.ChannelEntity
@@ -102,8 +103,15 @@ fun ChannelsScreen(
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                OutlinedButton(onClick = onBack) {
-                    Text(text = "Listas", color = TvColors.OnSurface, fontSize = 15.sp)
+                OutlinedButton(
+                    onClick = onBack,
+                    colors = OutlinedButtonDefaults.colors(
+                        contentColor = TvColors.OnSurface,
+                        focusedContainerColor = TvColors.OnSurface,
+                        focusedContentColor = TvColors.Background
+                    )
+                ) {
+                    Text(text = "Listas", fontSize = 15.sp)
                 }
                 Spacer(modifier = Modifier.width(18.dp))
                 Column {

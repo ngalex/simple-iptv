@@ -33,6 +33,7 @@ import androidx.tv.material3.Button
 import androidx.tv.material3.ButtonDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.OutlinedButton
+import androidx.tv.material3.OutlinedButtonDefaults
 import androidx.tv.material3.Text
 import com.simpleiptv.tv.data.preferences.LastPlayback
 import com.simpleiptv.tv.ui.theme.TvColors
@@ -158,7 +159,9 @@ fun ResumeDialog(
                         modifier = Modifier.focusRequester(continueFocus),
                         colors = ButtonDefaults.colors(
                             containerColor = TvColors.Primary,
-                            contentColor = TvColors.OnPrimary
+                            contentColor = TvColors.OnPrimary,
+                            focusedContainerColor = TvColors.OnPrimaryContainer,
+                            focusedContentColor = TvColors.OnPrimary
                         )
                     ) {
                         Text(
@@ -168,10 +171,16 @@ fun ResumeDialog(
                         )
                     }
 
-                    OutlinedButton(onClick = onGoToPlaylists) {
+                    OutlinedButton(
+                        onClick = onGoToPlaylists,
+                        colors = OutlinedButtonDefaults.colors(
+                            contentColor = TvColors.OnSurface,
+                            focusedContainerColor = TvColors.OnSurface,
+                            focusedContentColor = TvColors.Background
+                        )
+                    ) {
                         Text(
                             text = "Ir a listas",
-                            color = TvColors.OnSurface,
                             fontSize = 18.sp,
                             fontWeight = FontWeight.SemiBold
                         )

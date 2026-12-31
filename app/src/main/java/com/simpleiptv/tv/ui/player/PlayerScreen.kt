@@ -53,6 +53,7 @@ import androidx.tv.material3.Button
 import androidx.tv.material3.ButtonDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.OutlinedButton
+import androidx.tv.material3.OutlinedButtonDefaults
 import androidx.tv.material3.Text
 import com.simpleiptv.tv.data.preferences.LastPlayback
 import com.simpleiptv.tv.data.preferences.UserPreferences
@@ -351,7 +352,9 @@ fun PlayerScreen(
                                 modifier = Modifier.focusRequester(playPauseFocus),
                                 colors = ButtonDefaults.colors(
                                     containerColor = TvColors.Primary,
-                                    contentColor = TvColors.OnPrimary
+                                    contentColor = TvColors.OnPrimary,
+                                    focusedContainerColor = TvColors.OnPrimaryContainer,
+                                    focusedContentColor = TvColors.OnPrimary
                                 )
                             ) {
                                 Text(
@@ -371,7 +374,9 @@ fun PlayerScreen(
                                 },
                                 colors = ButtonDefaults.colors(
                                     containerColor = if (normOn) TvColors.Primary else TvColors.SurfaceHigh,
-                                    contentColor = if (normOn) TvColors.OnPrimary else TvColors.OnSurface
+                                    contentColor = if (normOn) TvColors.OnPrimary else TvColors.OnSurface,
+                                    focusedContainerColor = if (normOn) TvColors.OnPrimaryContainer else TvColors.OnSurface,
+                                    focusedContentColor = if (normOn) TvColors.OnPrimary else TvColors.Background
                                 )
                             ) {
                                 Text(
@@ -386,21 +391,31 @@ fun PlayerScreen(
                                     onClick = {
                                         scope.launch { repository.setFavorite(ch.id, !ch.isFavorite) }
                                         osdInteractionTick++
-                                    }
+                                    },
+                                    colors = OutlinedButtonDefaults.colors(
+                                        contentColor = if (ch.isFavorite) TvColors.Paused else TvColors.OnSurface,
+                                        focusedContainerColor = if (ch.isFavorite) TvColors.Paused else TvColors.OnSurface,
+                                        focusedContentColor = if (ch.isFavorite) TvColors.PausedBg else TvColors.Background
+                                    )
                                 ) {
                                     Text(
                                         text = if (ch.isFavorite) "★ Favorito" else "☆ Favorito",
-                                        color = if (ch.isFavorite) TvColors.Paused else TvColors.OnSurface,
                                         fontSize = 16.sp
                                     )
                                 }
                             }
                         }
 
-                        OutlinedButton(onClick = onBack) {
+                        OutlinedButton(
+                            onClick = onBack,
+                            colors = OutlinedButtonDefaults.colors(
+                                contentColor = TvColors.OnSurface,
+                                focusedContainerColor = TvColors.OnSurface,
+                                focusedContentColor = TvColors.Background
+                            )
+                        ) {
                             Text(
                                 text = "Cambiar canal",
-                                color = TvColors.OnSurface,
                                 fontSize = 16.sp
                             )
                         }

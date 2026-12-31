@@ -42,6 +42,7 @@ import androidx.tv.material3.Card
 import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.OutlinedButton
+import androidx.tv.material3.OutlinedButtonDefaults
 import androidx.tv.material3.Text
 import com.simpleiptv.tv.data.model.PlaylistEntity
 import com.simpleiptv.tv.data.repository.PlaylistRepository
@@ -124,7 +125,9 @@ fun PlaylistsScreen(
                 },
                 colors = ButtonDefaults.colors(
                     containerColor = TvColors.Primary,
-                    contentColor = TvColors.OnPrimary
+                    contentColor = TvColors.OnPrimary,
+                    focusedContainerColor = TvColors.OnPrimaryContainer,
+                    focusedContentColor = TvColors.OnPrimary
                 )
             ) {
                 Text(
@@ -144,11 +147,15 @@ fun PlaylistsScreen(
                             else -> "No se encontraron listas nuevas."
                         }
                     }
-                }
+                },
+                colors = OutlinedButtonDefaults.colors(
+                    contentColor = TvColors.OnSurface,
+                    focusedContainerColor = TvColors.OnSurface,
+                    focusedContentColor = TvColors.Background
+                )
             ) {
                 Text(
                     text = "Escanear carpeta local",
-                    color = TvColors.OnSurface,
                     fontSize = 16.sp
                 )
             }
@@ -302,10 +309,16 @@ private fun PlaylistCard(
                     fontSize = 12.sp
                 )
                 Spacer(modifier = Modifier.width(8.dp))
-                OutlinedButton(onClick = onDelete) {
+                OutlinedButton(
+                    onClick = onDelete,
+                    colors = OutlinedButtonDefaults.colors(
+                        contentColor = TvColors.Live,
+                        focusedContainerColor = TvColors.Live,
+                        focusedContentColor = TvColors.LiveBg
+                    )
+                ) {
                     Text(
                         text = "Eliminar",
-                        color = TvColors.Live,
                         fontSize = 12.sp
                     )
                 }
