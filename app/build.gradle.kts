@@ -26,6 +26,18 @@ android {
         }
     }
 
+    signingConfigs {
+        getByName("debug") {
+            val customKeystorePath = System.getenv("DEBUG_KEYSTORE_PATH")
+            if (!customKeystorePath.isNullOrBlank()) {
+                storeFile = file(customKeystorePath)
+                storePassword = System.getenv("DEBUG_KEYSTORE_PASSWORD") ?: "android"
+                keyAlias = System.getenv("DEBUG_KEY_ALIAS") ?: "androiddebugkey"
+                keyPassword = System.getenv("DEBUG_KEY_PASSWORD") ?: "android"
+            }
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = true
