@@ -131,24 +131,8 @@ fun ChannelsScreen(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-            OutlinedTextField(
-                value = searchQuery,
-                onValueChange = { searchQuery = it },
-                placeholder = { Text("Buscar canal...", color = TvColors.OnSurfaceVariant) },
-                singleLine = true,
-                shape = TvShapes.Pill,
-                modifier = Modifier.width(260.dp),
-                colors = OutlinedTextFieldDefaults.colors(
-                    focusedTextColor = TvColors.OnSurface,
-                    unfocusedTextColor = TvColors.OnSurface,
-                    focusedBorderColor = TvColors.Primary,
-                    unfocusedBorderColor = Color.Transparent,
-                    focusedContainerColor = TvColors.SurfaceHigh,
-                    unfocusedContainerColor = TvColors.SurfaceHigh
-                )
-            )
-
             LazyRow(
+                modifier = Modifier.weight(1f),
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
                 contentPadding = PaddingValues(horizontal = 4.dp)
             ) {
@@ -165,6 +149,23 @@ fun ChannelsScreen(
                     }
                 }
             }
+
+            OutlinedTextField(
+                value = searchQuery,
+                onValueChange = { searchQuery = it },
+                placeholder = { Text("Buscar canal...", color = TvColors.OnSurfaceVariant) },
+                singleLine = true,
+                shape = TvShapes.Pill,
+                modifier = Modifier.width(260.dp),
+                colors = OutlinedTextFieldDefaults.colors(
+                    focusedTextColor = TvColors.OnSurface,
+                    unfocusedTextColor = TvColors.OnSurface,
+                    focusedBorderColor = TvColors.Primary,
+                    unfocusedBorderColor = Color.Transparent,
+                    focusedContainerColor = TvColors.SurfaceHigh,
+                    unfocusedContainerColor = TvColors.SurfaceHigh
+                )
+            )
         }
 
         Spacer(modifier = Modifier.height(20.dp))
